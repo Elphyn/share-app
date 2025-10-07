@@ -1,14 +1,16 @@
 import './App.css'
-import Starter from './starter'
-import Receiver from './receiver'
+import { RoomCreator } from './components/RoomCreator'
+import { RoomJoiner } from './components/RoomJoiner'
+import { useWRTC } from './hooks/useWRTC'
 
 function App() {
+  const { roomID, initiate, answer, status } = useWRTC()
 
   return (
     <>
-      <Receiver />
-      <div>----------------------------</div>
-      <Starter />
+      <RoomCreator id={roomID} onCreate={initiate} />
+      <RoomJoiner join={answer} />
+      <div>Status: {status}</div>
     </>
 
   )

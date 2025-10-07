@@ -1,6 +1,6 @@
 import { useState } from "react"
 import NetworkManager from "./peer/test"
-import { createSession } from "./peer/dbManager"
+import { createSession } from "./peer/FirebaseService"
 
 export default function Starter() {
   const [id, setID] = useState(null)
